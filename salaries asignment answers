@@ -1,0 +1,472 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "2d77137f-6e2b-4a76-b2a6-b5b16516c67b",
+   "metadata": {},
+   "source": [
+    "## SALARIES ASSIGNMENT ANSWERS"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "a3761962-7210-42e3-bcdc-d3a806103a45",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "# Read the CSV file \n",
+    "df = pd.read_csv(\"Salaries.csv\", low_memory=False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "f3fddc49-dc15-4bf6-9357-785150c85fbc",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "   Id       EmployeeName                                        JobTitle  \\\n",
+      "0   1     NATHANIEL FORD  GENERAL MANAGER-METROPOLITAN TRANSIT AUTHORITY   \n",
+      "1   2       GARY JIMENEZ                 CAPTAIN III (POLICE DEPARTMENT)   \n",
+      "2   3     ALBERT PARDINI                 CAPTAIN III (POLICE DEPARTMENT)   \n",
+      "3   4  CHRISTOPHER CHONG            WIRE ROPE CABLE MAINTENANCE MECHANIC   \n",
+      "4   5    PATRICK GARDNER    DEPUTY CHIEF OF DEPARTMENT,(FIRE DEPARTMENT)   \n",
+      "\n",
+      "     BasePay  OvertimePay   OtherPay  Benefits   TotalPay  TotalPayBenefits  \\\n",
+      "0  167411.18         0.00  400184.25       0.0  567595.43         567595.43   \n",
+      "1  155966.02    245131.88  137811.38       0.0  538909.28         538909.28   \n",
+      "2  212739.13    106088.18   16452.60       0.0  335279.91         335279.91   \n",
+      "3   77916.00     56120.71  198306.90       0.0  332343.61         332343.61   \n",
+      "4  134401.60      9737.00  182234.59       0.0  326373.19         326373.19   \n",
+      "\n",
+      "   Year  Notes         Agency Status  \n",
+      "0  2011    NaN  San Francisco    NaN  \n",
+      "1  2011    NaN  San Francisco    NaN  \n",
+      "2  2011    NaN  San Francisco    NaN  \n",
+      "3  2011    NaN  San Francisco    NaN  \n",
+      "4  2011    NaN  San Francisco    NaN  \n"
+     ]
+    }
+   ],
+   "source": [
+    "# 1 Drop rows where EmployeeName or JobTitle are 'Not provided'\n",
+    "df = df[(df['EmployeeName'] != 'Not provided') & (df['JobTitle'] != 'Not provided')]\n",
+    "print(df.head())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "e2795613-0bca-44e2-87d6-96b7414fdefb",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "     BasePay  OvertimePay   OtherPay  Benefits\n",
+      "0  167411.18         0.00  400184.25       0.0\n",
+      "1  155966.02    245131.88  137811.38       0.0\n",
+      "2  212739.13    106088.18   16452.60       0.0\n",
+      "3   77916.00     56120.71  198306.90       0.0\n",
+      "4  134401.60      9737.00  182234.59       0.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 2 Replace 'Not Provided' with 0 in pay-related columns\n",
+    "cols = ['BasePay', 'OvertimePay', 'OtherPay', 'Benefits']\n",
+    "df[cols] = df[cols].replace('Not Provided', 0)\n",
+    "print(df[cols].head())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "id": "5e9d024c-7a09-4435-b640-ae7526684d88",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "BasePay        float64\n",
+      "OvertimePay    float64\n",
+      "OtherPay       float64\n",
+      "Benefits       float64\n",
+      "dtype: object\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 3 Convert BasePay, OvertimePay, OtherPay, Benefits to float\n",
+    "df[['BasePay', 'OvertimePay', 'OtherPay', 'Benefits']] = df[['BasePay', 'OvertimePay', 'OtherPay', 'Benefits']].astype(float)\n",
+    "print(df[['BasePay', 'OvertimePay', 'OtherPay', 'Benefits']].dtypes)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "26a8b04d-bd0b-49fc-8b0b-3c669ab0e996",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Employees with BasePay > 200000:\n",
+      "              EmployeeName    BasePay\n",
+      "2           ALBERT PARDINI  212739.13\n",
+      "7            DAVID KUSHNER  256576.96\n",
+      "9       JOANNE HAYES-WHITE  285262.00\n",
+      "12       EDWARD HARRINGTON  294580.02\n",
+      "13             JOHN MARTIN  271329.03\n",
+      "...                    ...        ...\n",
+      "110953      Ronald P Flynn  201296.01\n",
+      "110954    Sheryl L Bregman  201296.00\n",
+      "110976       Susan T Obata  202445.22\n",
+      "110977       John O Funghi  201181.01\n",
+      "111107       Mayra T Vivas  205036.00\n",
+      "\n",
+      "[509 rows x 2 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 4 Display employees who have BasePay > 200000\n",
+    "print(\"Employees with BasePay > 200000:\")\n",
+    "print(df.loc[df['BasePay'] > 200000, ['EmployeeName', 'BasePay']])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "b49d1f38-a53a-45e8-b9bc-21ce85a2a08e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Employees with 'Manager' in JobTitle:\n",
+      "            Id          EmployeeName  \\\n",
+      "0            1        NATHANIEL FORD   \n",
+      "83          84        EDWARD REISKIN   \n",
+      "87          88           KEVIN BARRY   \n",
+      "95          96          MIVIC HIROSE   \n",
+      "162        163         JULIE LABONTE   \n",
+      "...        ...                   ...   \n",
+      "147216  147217  Steven D Koneffklatt   \n",
+      "147502  147503    Alice B Villagomez   \n",
+      "147805  147806    Stephen C Laplante   \n",
+      "148150  148151      Shirley M Parker   \n",
+      "148475  148476         James P Horan   \n",
+      "\n",
+      "                                              JobTitle    BasePay  \\\n",
+      "0       GENERAL MANAGER-METROPOLITAN TRANSIT AUTHORITY  167411.18   \n",
+      "83      GENERAL MANAGER-METROPOLITAN TRANSIT AUTHORITY  230827.12   \n",
+      "87                                         MANAGER VII   96814.36   \n",
+      "95                                        MANAGER VIII  215180.76   \n",
+      "162                                       MANAGER VIII  207501.20   \n",
+      "...                                                ...        ...   \n",
+      "147216                                     Manager III       0.00   \n",
+      "147502                                      Manager IV    1660.00   \n",
+      "147805                                      Manager II       0.00   \n",
+      "148150                           Real Property Manager       0.00   \n",
+      "148475                                      Manager IV     175.75   \n",
+      "\n",
+      "        OvertimePay   OtherPay  Benefits   TotalPay  TotalPayBenefits  Year  \\\n",
+      "0               0.0  400184.25       NaN  567595.43         567595.43  2011   \n",
+      "83              0.0       0.00       NaN  230827.12         230827.12  2011   \n",
+      "87              0.0  133563.47       NaN  230377.83         230377.83  2011   \n",
+      "95              0.0   12000.00       NaN  227180.76         227180.76  2011   \n",
+      "162             0.0    2903.37       NaN  210404.57         210404.57  2011   \n",
+      "...             ...        ...       ...        ...               ...   ...   \n",
+      "147216          0.0    1890.72    342.03    1890.72           2232.75  2014   \n",
+      "147502          0.0       0.00     16.60    1660.00           1676.60  2014   \n",
+      "147805          0.0     982.62    177.76     982.62           1160.38  2014   \n",
+      "148150          0.0     647.76      0.00     647.76            647.76  2014   \n",
+      "148475          0.0       0.00      1.41     175.75            177.16  2014   \n",
+      "\n",
+      "        Notes         Agency Status  \n",
+      "0         NaN  San Francisco    NaN  \n",
+      "83        NaN  San Francisco    NaN  \n",
+      "87        NaN  San Francisco    NaN  \n",
+      "95        NaN  San Francisco    NaN  \n",
+      "162       NaN  San Francisco    NaN  \n",
+      "...       ...            ...    ...  \n",
+      "147216    NaN  San Francisco     PT  \n",
+      "147502    NaN  San Francisco     PT  \n",
+      "147805    NaN  San Francisco     PT  \n",
+      "148150    NaN  San Francisco     PT  \n",
+      "148475    NaN  San Francisco     PT  \n",
+      "\n",
+      "[4110 rows x 13 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 5 Employees whose JobTitle contains 'Manager' (case insensitive)\n",
+    "print(\"\\nEmployees with 'Manager' in JobTitle:\")\n",
+    "print(df[df['JobTitle'].str.contains('Manager', case=False, na=False)])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "fef21aa1-bc49-48d0-8f1a-7e13ba9f0d9f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Selected columns:\n",
+      "             EmployeeName                                        JobTitle  \\\n",
+      "0          NATHANIEL FORD  GENERAL MANAGER-METROPOLITAN TRANSIT AUTHORITY   \n",
+      "1            GARY JIMENEZ                 CAPTAIN III (POLICE DEPARTMENT)   \n",
+      "2          ALBERT PARDINI                 CAPTAIN III (POLICE DEPARTMENT)   \n",
+      "3       CHRISTOPHER CHONG            WIRE ROPE CABLE MAINTENANCE MECHANIC   \n",
+      "4         PATRICK GARDNER    DEPUTY CHIEF OF DEPARTMENT,(FIRE DEPARTMENT)   \n",
+      "...                   ...                                             ...   \n",
+      "148645   Carolyn A Wilson                       Human Services Technician   \n",
+      "148647     Joann Anderson                     Communications Dispatcher 2   \n",
+      "148648        Leon Walker                                       Custodian   \n",
+      "148649      Roy I Tillery                                       Custodian   \n",
+      "148653          Joe Lopez                      Counselor, Log Cabin Ranch   \n",
+      "\n",
+      "         TotalPay  \n",
+      "0       567595.43  \n",
+      "1       538909.28  \n",
+      "2       335279.91  \n",
+      "3       332343.61  \n",
+      "4       326373.19  \n",
+      "...           ...  \n",
+      "148645       0.00  \n",
+      "148647       0.00  \n",
+      "148648       0.00  \n",
+      "148649       0.00  \n",
+      "148653    -618.13  \n",
+      "\n",
+      "[148650 rows x 3 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 6 Show only EmployeeName, JobTitle, and TotalPay\n",
+    "print(\"\\nSelected columns:\")\n",
+    "print(df[['EmployeeName', 'JobTitle', 'TotalPay']])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "bc21cc57-c199-40c3-8860-6f1f41129315",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Employees with zero OvertimePay: 77321\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 7 Count employees who have zero OvertimePay\n",
+    "zero_overtime = df[df['OvertimePay'] == 0].shape[0]\n",
+    "print(f\"\\nEmployees with zero OvertimePay: {zero_overtime}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "7dbf2413-f342-457e-815e-8e5287b22353",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Job Titles with TotalPay > 300000:\n",
+      "                                              JobTitle   TotalPay\n",
+      "0       GENERAL MANAGER-METROPOLITAN TRANSIT AUTHORITY  567595.43\n",
+      "1                      CAPTAIN III (POLICE DEPARTMENT)  538909.28\n",
+      "2                      CAPTAIN III (POLICE DEPARTMENT)  335279.91\n",
+      "3                 WIRE ROPE CABLE MAINTENANCE MECHANIC  332343.61\n",
+      "4         DEPUTY CHIEF OF DEPARTMENT,(FIRE DEPARTMENT)  326373.19\n",
+      "...                                                ...        ...\n",
+      "110540                    Asst Chf of Dept (Fire Dept)  329390.54\n",
+      "110542                     Senior Physician Specialist  311650.36\n",
+      "110543                                     Commander 3  322143.10\n",
+      "110545                  Battalion Chief, Fire Suppress  307099.61\n",
+      "110546                  Battalion Chief, Fire Suppress  306117.53\n",
+      "\n",
+      "[61 rows x 2 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 8 Calculate TotalPay for each JobTitle where TotalPay > 300000\n",
+    "print(\"\\nJob Titles with TotalPay > 300000:\")\n",
+    "print(df[df['TotalPay'] > 300000][['JobTitle', 'TotalPay']])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "260b48f0-2bf4-4b50-9cfb-1e6d813cad13",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Top 5 JobTitles with highest average TotalPayBenefits:\n",
+      "JobTitle\n",
+      "Chief Investment Officer                          436224.360000\n",
+      "Chief of Police                                   411732.266667\n",
+      "Chief, Fire Department                            408865.326667\n",
+      "GENERAL MANAGER-METROPOLITAN TRANSIT AUTHORITY    399211.275000\n",
+      "Gen Mgr, Public Trnsp Dept                        380696.440000\n",
+      "Name: TotalPayBenefits, dtype: float64\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 9 Top 5 JobTitles with highest average TotalPayBenefits (descending)\n",
+    "print(\"\\nTop 5 JobTitles with highest average TotalPayBenefits:\")\n",
+    "print(df.groupby('JobTitle')['TotalPayBenefits'].mean().sort_values(ascending=False).head(5))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 27,
+   "id": "77ee2740-9a18-469d-b06d-ad96a2ee4372",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "0\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 10 Replace missing Benefits with 0\n",
+    "df['Benefits'] = df['Benefits'].fillna(0)\n",
+    "print(df['Benefits'].isna().sum())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "276f9c66-0a3c-4b93-a4d9-0e400cb07963",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Top Employee by TotalPay in each Year:\n",
+      "        Year    EmployeeName   TotalPay\n",
+      "0       2011  NATHANIEL FORD  567595.43\n",
+      "36159   2012  Gary Altenberg  362844.66\n",
+      "72927   2013     Samson  Lai  347102.32\n",
+      "110531  2014     David Shinn  471952.64\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 11 Top employee by TotalPay in each Year\n",
+    "print(\"\\nTop Employee by TotalPay in each Year:\")\n",
+    "top_employees = df.loc[df.groupby('Year')['TotalPay'].idxmax(), ['Year', 'EmployeeName', 'TotalPay']]\n",
+    "print(top_employees)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "b05108b2-b327-475a-8fb9-f10cbcb2b9e9",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Number of employees per JobTitle:\n",
+      "JobTitle\n",
+      "Transit Operator                      7036\n",
+      "Special Nurse                         4389\n",
+      "Registered Nurse                      3736\n",
+      "Public Svc Aide-Public Works          2518\n",
+      "Police Officer 3                      2421\n",
+      "                                      ... \n",
+      "IS Technician Assistant                  1\n",
+      "Chief Investment Officer                 1\n",
+      "ADMINISTRATOR, SFGH MEDICAL CENTER       1\n",
+      "DEPUTY DIRECTOR OF INVESTMENTS           1\n",
+      "HEAD PHOTOGRAPHER                        1\n",
+      "Name: count, Length: 2158, dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 12 Number of employees per JobTitle\n",
+    "print(\"\\nNumber of employees per JobTitle:\")\n",
+    "print(df['JobTitle'].value_counts())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "09f8f212-e7ad-47ab-aca8-d02a9c60a996",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8ff3d7e1-ebc6-42e5-8567-87f0b8742bf3",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python [conda env:base] *",
+   "language": "python",
+   "name": "conda-base-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
